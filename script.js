@@ -204,3 +204,34 @@ if (yearNode) yearNode.textContent = new Date().getFullYear();
 document.querySelectorAll(".art-face img").forEach((img) => {
   img.addEventListener("error", () => { img.style.display = "none"; });
 });
+
+
+// Theme switch: keep theme persistence and accessibility state in the main script file.
+(() => {
+      const root = document.documentElement;
+      const toggle = document.querySelector(".appearance-switch");
+      if (!toggle) return;
+
+      const storageKey = "dexx-theme";
+      const setTheme = (theme) => {
+        const isDark = theme === "dark";
+        root.dataset.theme = isDark ? "dark" : "light";
+        toggle.setAttribute("role", "switch");
+        toggle.setAttribute("aria-checked", String(isDark));
+        toggle.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
+      };
+
+      let savedTheme = "light";
+      try {
+        savedTheme = localStorage.getItem(storageKey) || "light";
+      } catch (_) {}
+      setTheme(savedTheme === "dark" ? "dark" : "light");
+
+      toggle.addEventListener("click", () => {
+        const nextTheme = root.dataset.theme === "dark" ? "light" : "dark";
+        setTheme(nextTheme);
+        try {
+          localStorage.setItem(storageKey, nextTheme);
+        } catch (_) {}
+      });
+    })();
