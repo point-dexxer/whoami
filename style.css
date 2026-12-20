@@ -1551,3 +1551,33 @@ html[data-theme="dark"] {
     border-radius: 13px;
   }
 }
+
+
+/* Clean visual reset: no bubbles, panels, shadows, or glow in either theme. */
+*,
+*::before,
+*::after {
+  box-shadow: none !important;
+  text-shadow: none !important;
+  filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* Remove the recent hero glass bubble and all text backplate treatments. */
+.hero-copy,
+.intro,
+.profile-copy h2,
+.profile-copy p,
+.module-heading > span:first-child,
+.project-info h3,
+.project-info p,
+.status-message,
+.hint,
+.interest-item summary {
+  background: transparent !important;
+  border-color: transparent !important;
+  border-radius: 0 !important;
+}
+
+/* Keep structural dividers and existing component layout intact. */
