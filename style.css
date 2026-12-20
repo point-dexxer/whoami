@@ -1420,3 +1420,73 @@ h1, h1 span, h1 i {
   border-color: color-mix(in srgb, var(--red) 65%, transparent);
 }
 
+
+
+/* Subtle text backplates: separate copy from petals and branches without opaque cards. */
+:root {
+  --text-glass: rgba(47,79,62,.05);
+  --text-glass-edge: rgba(47,79,62,.10);
+}
+html[data-theme="dark"] {
+  --text-glass: rgba(255,214,229,.05);
+  --text-glass-edge: rgba(255,214,229,.10);
+}
+
+/* Keep the scenery visible; add only a faint, softly blurred surface behind copy. */
+.intro,
+.profile-copy h2,
+.profile-copy p,
+.module-heading > span:first-child,
+.project-info h3,
+.project-info p,
+.status-message,
+.hint,
+.interest-item summary {
+  width: fit-content;
+  max-width: 100%;
+  padding: 4px 8px;
+  border: 1px solid var(--text-glass-edge);
+  border-radius: 9px;
+  background: var(--text-glass);
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+}
+
+/* Paragraphs keep their natural line wrapping and don't become oversized pills. */
+.intro,
+.profile-copy p,
+.project-info p,
+.hint {
+  display: inline-block;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* Section labels stay compact; their existing divider remains the main structure. */
+.module-heading > span:first-child {
+  display: inline-block;
+  padding: 5px 8px;
+}
+
+/* Preserve the existing dimensional shadows on media, frames and controls. */
+.photo-frame,
+.photo-placeholder,
+.art-stage,
+.art-face,
+.social-list a,
+.primary-button,
+.main-nav a,
+.meter,
+.appearance-switch {
+  filter: drop-shadow(0 4px 9px var(--theme-shadow-soft));
+}
+
+@media (max-width: 560px) {
+  .intro,
+  .profile-copy p,
+  .project-info p,
+  .status-message,
+  .hint {
+    padding: 4px 6px;
+  }
+}
