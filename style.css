@@ -1490,3 +1490,64 @@ html[data-theme="dark"] {
     padding: 4px 6px;
   }
 }
+
+
+/* One subtle glass bubble for the hero heading and its supporting copy only. */
+:root {
+  --hero-glass: rgba(47,79,62,.05);
+  --hero-glass-border: rgba(47,79,62,.12);
+}
+html[data-theme="dark"] {
+  --hero-glass: rgba(255,214,229,.05);
+  --hero-glass-border: rgba(255,214,229,.13);
+}
+
+/* Undo the earlier scattered text backplates everywhere except the hero. */
+.profile-copy h2,
+.profile-copy p,
+.module-heading > span:first-child,
+.project-info h3,
+.project-info p,
+.status-message,
+.hint,
+.interest-item summary {
+  width: auto;
+  max-width: none;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* Group the main title and copy into a single low-opacity surface. */
+.hero-copy {
+  position: relative;
+  z-index: 1;
+  padding: clamp(16px, 2.2vw, 28px);
+  border: 1px solid var(--hero-glass-border);
+  border-radius: 16px;
+  background: var(--hero-glass);
+  -webkit-backdrop-filter: blur(7px);
+  backdrop-filter: blur(7px);
+  box-shadow:
+    0 8px 24px var(--theme-shadow-soft),
+    0 16px 36px var(--theme-shadow-deep),
+    inset 0 1px 0 rgba(255,255,255,.08);
+}
+
+/* Keep the original shadows on every other component and text element. */
+.hero-copy h1,
+.hero-copy .eyebrow,
+.hero-copy .hero-line,
+.hero-copy .intro {
+  text-shadow: 0 2px 4px var(--theme-shadow) !important;
+}
+
+@media (max-width: 560px) {
+  .hero-copy {
+    padding: 15px;
+    border-radius: 13px;
+  }
+}
