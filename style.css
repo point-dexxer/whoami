@@ -1283,3 +1283,64 @@ html[data-theme="dark"] #game-background {
   border-color: transparent !important;
   border-radius: 0 !important;
 }
+
+
+/* Subtle 5% surfaces and restrained shadows for content modules. */
+html:not([data-theme="dark"]) .module,
+html:not([data-theme="dark"]) .project-card {
+  background: rgba(250, 248, 245, .05) !important;
+  border: 1px solid rgba(200, 62, 123, .10) !important;
+  box-shadow: 0 5px 18px rgba(47, 79, 62, .055) !important;
+}
+html[data-theme="dark"] .module,
+html[data-theme="dark"] .project-card {
+  background: rgba(45, 38, 59, .05) !important;
+  border: 1px solid rgba(244, 166, 193, .10) !important;
+  box-shadow: 0 5px 18px rgba(0, 0, 0, .12) !important;
+}
+
+/* Small supporting surfaces stay equally subtle in both themes. */
+html:not([data-theme="dark"]) .interest-item summary,
+html:not([data-theme="dark"]) .interest-subcategories,
+html:not([data-theme="dark"]) .interest-subcategories > *,
+html:not([data-theme="dark"]) .social-list a,
+html:not([data-theme="dark"]) .photo-frame,
+html:not([data-theme="dark"]) .art-stage,
+html:not([data-theme="dark"]) .art-face {
+  box-shadow: 0 3px 12px rgba(47, 79, 62, .055) !important;
+}
+html[data-theme="dark"] .interest-item summary,
+html[data-theme="dark"] .interest-subcategories,
+html[data-theme="dark"] .interest-subcategories > *,
+html[data-theme="dark"] .social-list a,
+html[data-theme="dark"] .photo-frame,
+html[data-theme="dark"] .art-stage,
+html[data-theme="dark"] .art-face {
+  box-shadow: 0 3px 12px rgba(0, 0, 0, .13) !important;
+}
+
+/* Keep the opening name/intro section free of a panel, but softly lifted. */
+.hero,
+.hero-copy,
+.hero-art {
+  background: transparent !important;
+  box-shadow: 0 2px 10px rgba(47, 79, 62, .045) !important;
+}
+.hero .intro,
+.hero .eyebrow,
+.hero .hero-line,
+.hero h1 {
+  text-shadow: 0 1px 5px rgba(47, 79, 62, .08) !important;
+}
+html[data-theme="dark"] .hero,
+html[data-theme="dark"] .hero-copy,
+html[data-theme="dark"] .hero-art {
+  background: transparent !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, .14) !important;
+}
+html[data-theme="dark"] .hero .intro,
+html[data-theme="dark"] .hero .eyebrow,
+html[data-theme="dark"] .hero .hero-line,
+html[data-theme="dark"] .hero h1 {
+  text-shadow: 0 1px 5px rgba(0, 0, 0, .18) !important;
+}
